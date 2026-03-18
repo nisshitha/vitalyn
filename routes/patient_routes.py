@@ -18,7 +18,7 @@ def add_patient():
         patient_id = create_patient(
             data.get("patient_name") or data.get("name"),
             data.get("age"),
-            data.get("ward_room") or data.get("wardName"),
+            data.get("ward_name") or data.get("wardName"),
             data.get("bed_number") or data.get("bedNumber"),
             data.get("nurse_name") or data.get("nurseName", "Unknown")
         )
@@ -75,7 +75,7 @@ def get_patient(patient_id):
         "id": patient["patient_id"],
         "name": patient["patient_name"],
         "age": patient["age"],
-        "wardName": patient["ward_room"],
+        "wardName": patient["ward_name"],
         "bedNumber": patient["bed_number"],
         "riskLevel": "low"
     })
@@ -103,7 +103,7 @@ def get_all_patients():
             "id": p["patient_id"],
             "name": p["patient_name"],
             "age": p["age"],
-            "wardName": p["ward_room"],
+            "wardName": p["ward_name"],
             "bedNumber": p["bed_number"],
             "riskLevel": "low"
         })

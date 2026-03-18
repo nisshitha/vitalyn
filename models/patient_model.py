@@ -1,16 +1,16 @@
 from db import get_db_connection
 
 
-def create_patient(patient_name, age, ward_room, bed_number, nurse_name):
+def create_patient(patient_name, age, ward_name, bed_number, nurse_name):
     conn = get_db_connection()
     cursor = conn.cursor()
 
     query = """
-        INSERT INTO patients (patient_name, age, ward_room, bed_number, nurse_name)
+        INSERT INTO patients (patient_name, age, ward_name, bed_number, nurse_name)
         VALUES (%s, %s, %s, %s, %s)
     """
 
-    cursor.execute(query, (patient_name, age, ward_room, bed_number, nurse_name))
+    cursor.execute(query, (patient_name, age, ward_name, bed_number, nurse_name))
     conn.commit()
 
     patient_id = cursor.lastrowid
